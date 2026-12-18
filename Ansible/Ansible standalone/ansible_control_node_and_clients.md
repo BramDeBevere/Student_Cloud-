@@ -251,6 +251,7 @@ client-2 ansible_host=192.168.1.12
 
 [linux_clients:vars]
 ansible_user=ansible
+ansible_ssh_private_key_file=[PATH-TO-PRIVATE-KEY]
 ```
 
 or
@@ -262,6 +263,7 @@ client-2 ansible_host=192.168.1.12
 
 [linux_clients:vars]
 ansible_user=root
+ansible_ssh_private_key_file=[PATH-TO-PRIVATE-KEY]
 ```
 
 Save the file. Replace the example IP addresses and account name if your
@@ -277,27 +279,7 @@ Check the inventory:
 ansible-inventory -i inventory.ini --list
 ```
 
-## 9. Add sudo password
-
-If we want ansible to be able to execute commands as `sudo` we need to add a password to an ansible-vault:
-
-```bash
-ansible-vault create group_vars/test_clients/vault.yml
-```
-
-ansible will ask for a password to encrypt the vault with
-
-
-
-To change the credentials you use:
-
-```bash
-ansible-vault edit group_vars/test_clients/vault.yml
-```
-
-
-
-## 10. Verify connectivity with the Ansible ping module
+## 9. Verify connectivity with the Ansible ping module
 
 From the project directory on the control node, run:
 
@@ -340,7 +322,7 @@ Both managed clients returned:
 This confirms that Ansible connectivity and module execution are working
 for both clients.
 
-## 11. Verify remote command execution
+## 10. Verify remote command execution
 
 Run a command on every managed node:
 
@@ -365,7 +347,7 @@ The word `CHANGED` is normal for the `command` module. It does not
 necessarily mean that a system configuration was changed; it indicates
 that the module reports a change because it ran a command.
 
-## 12. Useful Ansible commands
+## 11. Useful Ansible commands
 
 Run these commands from the control node in the project directory.
 
@@ -394,7 +376,7 @@ Run these commands from the control node in the project directory.
   
 ---------------------------------------------------------------------------------------------
 
-## 13. Test administrative privileges
+## 12. Test administrative privileges
 
 To run a command with privilege escalation:
 
@@ -417,7 +399,7 @@ If it fails, check that:
 3. The correct become password is being supplied, if required.
 4. The SSH connection itself still works without privilege escalation.
 
-## 14. Example playbook: install Apache
+## 13. Example playbook: install Apache
 
 A playbook describes tasks that Ansible should execute on selected
 managed nodes.
@@ -466,7 +448,7 @@ other distributions using different package managers.
 The playbook updates the package cache, installs Apache, and ensures the
 service is running and enabled at boot.
 
-## 15. Troubleshooting
+## 14. Troubleshooting
 
 ### Ansible reports `UNREACHABLE`
 
@@ -523,7 +505,7 @@ sudo apt install python3 -y
 
 Most standard Linux Ansible modules require Python on the managed node.
 
-## 16. Current lab status
+## 15. Current lab status
 
 Based on the command output captured during setup:
 
@@ -543,7 +525,7 @@ managed clients and execute a remote command on each.
 deployment, Apache installation, and playbook execution. Run the
 relevant tests above before marking those items complete.
 
-## 17. Recommended next steps
+## 16. Recommended next steps
 
 1. Verify privilege escalation on both clients.
 2. Run a simple read-only playbook against the `linux_clients` group.
@@ -552,6 +534,18 @@ relevant tests above before marking those items complete.
 5. Keep inventory and playbooks under version control.
 6. Use least-privilege accounts, SSH keys, and appropriate network
    restrictions.
+
+## 17. quick install
+
+```bash
+mkdir ansible
+cd ansible
+ssh-keygen -t ed255219 -f ./ansible-ssh-key -N ""
+apt install ansible -y
+ansible --version
+mkdir playbooks
+echo "[clients]\nclient ansible_host=\n\n[clients:vars]\nansible_user=root\nansible_ssh_private_key_file=./ansible-ssh-key" > inventory.ini
+```
 
 ## 18. Official documentation
 
