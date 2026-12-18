@@ -1,0 +1,12 @@
+---
+- name: Test Semaphore en Ansible-clients
+  hosts: test_clients
+  gather_facts: true
+
+  tasks:
+    - name: Test Ansible-connectiviteit
+      ansible.builtin.ping:
+
+    - name: Toon hostnaam
+      ansible.builtin.debug:
+        msg: "Verbonden met {{ inventory_hostname }} ({{ ansible_hostname }})"

@@ -1,0 +1,65 @@
+---
+- name: Build Advanced Networking image
+  hosts: golden_image
+  become: true
+
+  tasks:
+
+    - name: Install advanced networking tools
+      ansible.builtin.apt:
+        name:
+          - iproute2
+          - bridge-utils
+          - vlan
+          - nftables
+          - iptables
+          - conntrack
+          - iperf3
+          - socat
+          - wireguard-tools
+          - tcpdump
+          - ethtool
+        state: present
+        update_cache: true
+
+    - name: Load 8021q module
+      community.general.modprobe:
+        name: 8021q
+        state: present
+
+    - name: Create advanced lab directory
+      ansible.builtin.file:
+        path: /opt/networking-lab/advanced
+        state: directory
+        mode: '0755'
+
+    - name: Create VLAN exercise
+      ansible.builtin.copy:
+        dest: /opt/networking-lab/advanced/exercise-vlan.txt
+        content: |
+          ADVANCED NETWORKING EXERCISE
+
+          1. Display network interfaces:
+             ip link
+
+          2. Create a network namespace:
+             sudo ip netns add lab1
+
+          3. List namespaces:
+             ip netns list
+
+          4. Create a virtual bridge:
+             sudo ip link add br0 type bridge
+
+          5. Activate bridge:
+             sudo ip link set br0 up
+
+          6. Display bridge information:
+             bridge link
+
+          7. Display VLAN information:
+             ip -d link show
+
+          8. Remove test namespace:
+             sudo ip netns del lab1
+        mode: '0644'

@@ -1,0 +1,52 @@
+---
+- name: Build Network Services image
+  hosts: golden_image
+  become: true
+
+  tasks:
+
+    - name: Install network services
+      ansible.builtin.apt:
+        name:
+          - bind9
+          - bind9-utils
+          - dnsmasq
+          - nginx
+          - openssh-server
+          - chrony
+          - curl
+          - dnsutils
+          - apache2-utils
+        state: present
+        update_cache: true
+
+    - name: Create services exercises directory
+      ansible.builtin.file:
+        path: /opt/networking-lab/services
+        state: directory
+        mode: '0755'
+
+    - name: Create DNS exercise
+      ansible.builtin.copy:
+        dest: /opt/networking-lab/services/exercise-dns.txt
+        content: |
+          NETWORK SERVICES EXERCISE
+
+          1. Check DNS service:
+             systemctl status bind9
+
+          2. Perform DNS lookup:
+             dig example.com
+
+          3. Query a specific DNS server:
+             dig @127.0.0.1 example.com
+
+          4. Check web server:
+             systemctl status nginx
+
+          5. Test HTTP connection:
+             curl http://127.0.0.1
+
+          6. Check listening services:
+             ss -tulnp
+        mode: '0644'

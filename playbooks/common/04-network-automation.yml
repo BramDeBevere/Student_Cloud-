@@ -1,0 +1,64 @@
+---
+- name: Build Network Automation image
+  hosts: golden_image
+  become: true
+
+  tasks:
+
+    - name: Install automation dependencies
+      ansible.builtin.apt:
+        name:
+          - python3
+          - python3-pip
+          - python3-venv
+          - ansible-core
+          - git
+          - openssh-client
+        state: present
+        update_cache: true
+
+    - name: Create Python virtual environment
+      ansible.builtin.command:
+        cmd: python3 -m venv /opt/network-venv
+        creates: /opt/network-venv/bin/python
+
+    - name: Install Python networking libraries
+      ansible.builtin.pip:
+        name:
+          - netmiko
+          - paramiko
+          - requests
+          - ncclient
+          - PyYAML
+          - napalm
+        virtualenv: /opt/network-venv
+
+    - name: Create automation directory
+      ansible.builtin.file:
+        path: /opt/networking-lab/automation
+        state: directory
+        mode: '0755'
+
+    - name: Create automation exercise
+      ansible.builtin.copy:
+        dest: /opt/networking-lab/automation/exercise-python.txt
+        content: |
+          NETWORK AUTOMATION EXERCISE
+
+          1. Check Python:
+             python3 --version
+
+          2. Activate virtual environment:
+             source /opt/network-venv/bin/activate
+
+          3. Check installed libraries:
+             pip list
+
+          4. Check Ansible:
+             ansible --version
+
+          5. Create a Git repository:
+             git init
+
+          6. Create a YAML configuration file.
+        mode: '0644'

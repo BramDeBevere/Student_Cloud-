@@ -1,0 +1,51 @@
+---
+- name: Build Network Security image
+  hosts: golden_image
+  become: true
+
+  tasks:
+
+    - name: Install network security tools
+      ansible.builtin.apt:
+        name:
+          - nmap
+          - nftables
+          - ufw
+          - tcpdump
+          - openssl
+          - netcat-openbsd
+          - socat
+          - conntrack
+          - fail2ban
+        state: present
+        update_cache: true
+
+    - name: Create security exercises directory
+      ansible.builtin.file:
+        path: /opt/networking-lab/security
+        state: directory
+        mode: '0755'
+
+    - name: Create Nmap exercise
+      ansible.builtin.copy:
+        dest: /opt/networking-lab/security/exercise-nmap.txt
+        content: |
+          NETWORK SECURITY EXERCISE
+
+          Only scan systems in your authorized lab network.
+
+          1. Discover hosts in your lab subnet:
+             nmap -sn 192.168.10.0/24
+
+          2. Scan a designated lab machine:
+             nmap -sV 192.168.10.101
+
+          3. Display listening ports:
+             ss -tulnp
+
+          4. Inspect firewall rules:
+             sudo nft list ruleset
+
+          5. Inspect TLS certificate:
+             openssl s_client -connect example.com:443
+        mode: '0644'

@@ -1,0 +1,60 @@
+---
+- name: Prepare networking golden image
+  hosts: golden_image
+  become: true
+
+  tasks:
+
+    - name: Update package repositories
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Upgrade operating system
+      ansible.builtin.apt:
+        upgrade: dist
+
+    - name: Install basic terminal utilities
+      ansible.builtin.apt:
+        name:
+          - bash-completion
+          - curl
+          - wget
+          - git
+          - vim
+          - nano
+          - htop
+          - jq
+          - unzip
+          - ca-certificates
+          - openssh-server
+          - python3
+          - python3-venv
+        state: present
+
+    - name: Enable SSH
+      ansible.builtin.service:
+        name: ssh
+        state: started
+        enabled: true
+
+    - name: Create networking lab directory
+      ansible.builtin.file:
+        path: /opt/networking-lab
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Create lab information file
+      ansible.builtin.copy:
+        dest: /opt/networking-lab/README.txt
+        content: |
+          NETWORKING LAB
+
+          This system is prepared for networking education.
+
+          All networking tools are available through the terminal.
+
+          School IT Department
+        mode: '0644'

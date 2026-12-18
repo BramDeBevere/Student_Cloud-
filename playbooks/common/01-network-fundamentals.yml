@@ -1,0 +1,54 @@
+---
+- name: Build Network Fundamentals image
+  hosts: golden_image
+  become: true
+
+  tasks:
+
+    - name: Install networking fundamentals tools
+      ansible.builtin.apt:
+        name:
+          - iproute2
+          - iputils-ping
+          - traceroute
+          - tcpdump
+          - dnsutils
+          - ethtool
+          - mtr-tiny
+          - iperf3
+          - whois
+          - net-tools
+          - netcat-openbsd
+        state: present
+        update_cache: true
+
+    - name: Create exercises directory
+      ansible.builtin.file:
+        path: /opt/networking-lab/fundamentals
+        state: directory
+        mode: '0755'
+
+    - name: Create IP configuration exercise
+      ansible.builtin.copy:
+        dest: /opt/networking-lab/fundamentals/exercise-ip.txt
+        content: |
+          NETWORK FUNDAMENTALS EXERCISE
+
+          1. Display network interfaces:
+             ip addr
+
+          2. Display routing table:
+             ip route
+
+          3. Test connectivity:
+             ping 8.8.8.8
+
+          4. Perform DNS lookup:
+             dig example.com
+
+          5. Trace network route:
+             traceroute example.com
+
+          6. Display network connections:
+             ss -tulnp
+        mode: '0644'
