@@ -1,6 +1,8 @@
 # StudentenCloud
 
-Een korte beschrijving 
+Dit project richt zich op het automatiseren van het inrichten en configureren van meerdere virtuele machines met behulp van OpenTofu (een open-source alternatief voor Terraform) en Ansible.
+OpenTofu wordt ingezet om virtuele machines automatisch aan te maken en te beheren, terwijl Ansible verbinding maakt met deze machines om software te installeren, configureren en beheren.
+Dit resulteert in een schaalbaar, herhaalbaar en efficiënt proces voor het uitrollen van infrastructuur, waarbij minimale handmatige tussenkomst vereist is.
 
 ## Inhoud
 
@@ -58,4 +60,6 @@ Gedistribueerd onder de MIT-licentie. Zie `LICENSE` voor meer informatie.
 
 ## Contact
 
-Jouw Naam – [@gebruikersnaam](https://github.com/gebruikersnaam) – jouw@email.com
+**Kevin Bakeland** [@KevinBakeland]() – Kevin@email.com
+**Bram De Bevere** – [@BramDeBevere](https://github.com/BramDeBevere) – jouw@email.com
+**Miel Villyn** — [@Miel-VIllyn](https://github.com/Miel-VIllyn) — miel.villyn@student.vives.be
