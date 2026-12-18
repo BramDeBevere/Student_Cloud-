@@ -1,4 +1,4 @@
-# StudentenCLoud
+# StudentenCloud
 
 Een korte beschrijving 
 
