@@ -60,6 +60,8 @@ Gedistribueerd onder de MIT-licentie. Zie `LICENSE` voor meer informatie.
 
 ## Contact
 
-**Kevin Bakeland** [@KevinBakeland]() – Kevin@email.com
+**Kevin Bakeland** [@KevinBakeland]() – jouw@email.com
+
 **Bram De Bevere** – [@BramDeBevere](https://github.com/BramDeBevere) – jouw@email.com
+
 **Miel Villyn** — [@Miel-VIllyn](https://github.com/Miel-VIllyn) — miel.villyn@student.vives.be
