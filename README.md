@@ -95,8 +95,7 @@ flowchart TD
     D --> E[Proxmox]
     E --> F[Virtuele machines]
 
-    A --> G[Semaphore WebUI]
-    G --> H[Ansible]
+    A --> H[Ansible]
     H -->|SSH| F
 ```
 
@@ -117,7 +116,6 @@ volledig geïntegreerde automatische workflow.
 | Proxmox VE | Virtualisatieplatform |
 | OpenTofu | Infrastructure as Code |
 | Ansible | Configuration Management |
-| Semaphore | Grafische interface voor Ansible |
 | GitHub | Versiebeheer en automatisering |
 | Docker | Containeromgeving voor OpenTofu |
 | Python | Backend van de OpenTofu WebUI |
